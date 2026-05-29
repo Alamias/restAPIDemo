@@ -1,0 +1,33 @@
+@baseUrl = http://localhost:3000
+@subscriberId = 6a1a0a4539b43fa260ddcc8f
+
+GET {{baseUrl}}/subscribers
+
+###
+
+# Run POST below first, copy _id into @subscriberId above.
+# With USE_MEMORY_DB=true, data is wiped every time the server restarts.
+GET {{baseUrl}}/subscribers/{{subscriberId}}
+
+###
+
+POST {{baseUrl}}/subscribers
+content-type: application/json
+
+{
+    "name": "Amazing Person",
+    "subscribedToChannel": "Web Dev Simplified"
+}
+
+###
+
+PATCH {{baseUrl}}/subscribers/{{subscriberId}}
+content-type: application/json
+
+{
+    "name": "Amazing Person 2"
+}
+
+###
+
+DELETE {{baseUrl}}/subscribers/{{subscriberId}}

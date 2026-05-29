@@ -1,0 +1,6 @@
+{
+  "watch": ["server.js", "routes", "models"],
+  "ignore": ["node_modules", "route.rest", "*.rest"],
+  "ext": "js,json",
+  "delay": 500
+}

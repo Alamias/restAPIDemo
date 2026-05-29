@@ -7,7 +7,7 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "devStart": "nodemon server.js"
   },
   "dependencies": {
     "express": "^5.2.1",
@@ -15,6 +15,7 @@
   },
   "devDependencies": {
     "dotenv": "^17.4.2",
+    "mongodb-memory-server": "^10.4.3",
     "nodemon": "^3.1.14"
   }
 }
