@@ -23,6 +23,7 @@ router.post('/', async (req, res) => {
     name: req.body.name,
     subscribedToChannel: req.body.subscribedToChannel,
   });
+
   try {
     const newSubscriber = await subscriber.save();
     res.status(201).json(newSubscriber);
@@ -37,9 +38,11 @@ router.patch('/:id', getSubscriberById, async (req, res) => {
     if (req.body.name != null) {
       res.subscriber.name = req.body.name;
     }
+
     if (req.body.subscribedToChannel != null) {
       res.subscriber.subscribedToChannel = req.body.subscribedToChannel;
     }
+
     const updatedSubscriber = await res.subscriber.save();
     res.json(updatedSubscriber);
   } catch (err) {
